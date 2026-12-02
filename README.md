@@ -12,6 +12,8 @@ to develop data-driven marketing recommendations.
 
 [View Interactive Tableau Dashboard](https://public.tableau.com/app/profile/natallia.vidmant/viz/CyclisticBikeShareAnalysis2025_17946923950400/Dashboard1)
 
+![Cyclistic Bike-Share Dashboard](Images/cyclistic_dashboard.png)
+
 ---
 
 ## 1. Executive Summary
@@ -140,6 +142,24 @@ based on the availability of the required station names.
 This approach preserved usable data rather than
 unnecessarily excluding entire trip records.
 
+#### Missing Starting Station Names by Membership
+
+To assess data completeness across membership groups,
+I calculated the percentage of rides with missing
+starting station names in the cleaned dataset.
+
+| Membership | Total Rides | Missing Starting Stations | Percentage |
+|---|---:|---:|---:|
+| Casual | 1,915,769 | 378,955 | 19.78% |
+| Member | 3,484,186 | 716,363 | 20.56% |
+
+The missing-data rates were similar across both membership
+groups, with a difference of only 0.78 percentage points.
+
+However, similar missing-data rates do not guarantee
+the absence of selection bias. Station-based findings
+should therefore be interpreted with this limitation in mind.
+
 ### Ride Duration Filtering
 
 To reduce the influence of potentially invalid or
@@ -151,6 +171,27 @@ following criteria:
 
 These thresholds were selected to reduce the influence
 of potentially anomalous records on the analysis.
+
+### Sensitivity Analysis
+
+To evaluate the impact of ride duration filtering, I compared
+the mean and median ride durations before and after applying
+the duration thresholds.
+
+| Metric | Before Filtering | After Filtering |
+|---|---:|---:|
+| Casual - Mean | 22.59 min | 19.91 min |
+| Casual - Median | 11.41 min | 11.89 min |
+| Member - Mean | 12.33 min | 12.18 min |
+| Member - Median | 8.58 min | 8.74 min |
+
+The average ride duration decreased by approximately 11.86%
+for casual riders and 1.22% for annual members.
+
+Despite these changes, casual riders continued to have longer
+mean and median ride durations than annual members.
+This indicates that the main analytical finding was not
+solely driven by extreme ride durations.
 
 ### Derived Fields
 
@@ -425,13 +466,18 @@ to a lower-priced membership.
   conversion potential cannot be directly measured.
 - Rider residency and trip purpose are unknown.
 - Missing station information reduces the number
-  of records available for station-based analyses.
+  of records available for station-based analyses
+  and may introduce selection bias.
 - Starting and ending stations do not establish
   the actual routes traveled.
 - Pricing, revenue and operating cost information
   are unavailable.
 - Observed behavioral differences do not establish
   causation.
+- Ride duration thresholds may exclude some
+  legitimate trips, although sensitivity analysis
+  showed that the main findings regarding ride
+  duration remained consistent after filtering.
 
 ### Future Analysis
 
@@ -448,9 +494,21 @@ With additional data, Cyclistic could investigate:
 
 ## 9. Repository Structure
 
-The repository will include SQL scripts for data
-preparation, cleaning, validation and analysis,
+The repository includes SQL scripts for data
+preparation, cleaning, validation, and analysis,
 along with supporting dashboard materials.
+
+```
+cyclistic-bike-share-analysis/
+├── README.md
+├── Images/
+│   └── cyclistic_dashboard.png
+└── sql/
+    ├── 01_data_preparation.sql
+    ├── 02_data_cleaning.sql
+    ├── 03_data_validation.sql
+    └── 04_data_analysis.sql
+```
 
 The original CSV files are available through the
 public Divvy data source linked above.
