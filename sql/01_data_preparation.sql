@@ -14,7 +14,8 @@ CREATE TABLE rides_2025_01 (
     start_lng DOUBLE PRECISION,
     end_lat DOUBLE PRECISION,
     end_lng DOUBLE PRECISION,
-    member_casual TEXT;
+    member_casual TEXT
+);
 
 -- Import January CSV into rides_2025_01 using DBeaver (header, comma delimiter).
 -- Map CSV columns to the table columns by name.
