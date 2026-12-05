@@ -219,10 +219,7 @@ records.
 
 ### Data Validation
 
-I independently counted the records in the original
-table that satisfied the ride duration filtering
-criteria and compared the result with the record count
-in the clean view.
+I independently counted the records in the original table that satisfied both the reporting period and ride duration filtering criteria and compared the result with the record count in the clean view.
 
 Both queries returned 5,399,955 records, confirming
 that the clean view contained the expected number
