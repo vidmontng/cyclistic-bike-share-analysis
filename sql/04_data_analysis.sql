@@ -72,7 +72,22 @@ LIMIT 5;
 -- 4. Same-station rides among trips with both station names.
 -- Reconstructed from the confirmed dashboard calculation.
 
-SELECT member_casual, COUNT(*) AS eligible_rides, COUNT(*) FILTER (WHERE start_station_name = end_station_name) AS same_station_rides, ROUND(COUNT(*) FILTER (WHERE start_station_name = end_station_name) * 100.0 / COUNT(*), 2) AS same_station_pct FROM rides_2025_clean WHERE start_station_name IS NOT NULL AND end_station_name IS NOT NULL GROUP BY member_casual ORDER BY member_casual;
+SELECT
+    member_casual,
+    COUNT(*) AS eligible_rides,
+    COUNT(*) FILTER (
+        WHERE start_station_name = end_station_name
+    ) AS same_station_rides,
+    ROUND(
+        COUNT(*) FILTER (
+            WHERE start_station_name = end_station_name
+        ) * 100.0 / COUNT(*), 2
+    ) AS same_station_pct
+FROM rides_2025_clean
+WHERE start_station_name IS NOT NULL
+    AND end_station_name IS NOT NULL
+GROUP BY member_casual
+ORDER BY member_casual;
 
 -- Supplementary: hourly distribution by membership and day type.
 
