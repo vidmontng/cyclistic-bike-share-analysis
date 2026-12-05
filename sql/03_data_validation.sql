@@ -21,11 +21,23 @@ FROM rides_2025_clean;
 
 -- Independent count using all final view predicates.
 
-SELECT COUNT(*) AS expected_clean_rides FROM rides_2025_all WHERE started_at >= TIMESTAMP '2025-01-01' AND started_at < TIMESTAMP '2026-01-01' AND ended_at - started_at >= INTERVAL '1 minute' AND ended_at - started_at < INTERVAL '24 hours';
+SELECT COUNT(*) AS expected_clean_rides
+FROM rides_2025_all
+WHERE started_at >= TIMESTAMP '2025-01-01'
+    AND started_at < TIMESTAMP '2026-01-01'
+    AND ended_at - started_at >= INTERVAL '1 minute'
+    AND ended_at - started_at < INTERVAL '24 hours';
 
 -- Expected zero violations.
 
-SELECT COUNT(*) AS invalid_clean_rows FROM rides_2025_clean WHERE started_at IS NULL OR ended_at IS NULL OR started_at < TIMESTAMP '2025-01-01' OR started_at >= TIMESTAMP '2026-01-01' OR ride_length_minutes < 1 OR ride_length_minutes >= 1440;
+SELECT COUNT(*) AS invalid_clean_rows
+FROM rides_2025_clean
+WHERE started_at IS NULL
+    OR ended_at IS NULL
+    OR started_at < TIMESTAMP '2025-01-01'
+    OR started_at >= TIMESTAMP '2026-01-01'
+    OR ended_at - started_at < INTERVAL '1 minute'
+    OR ended_at - started_at >= INTERVAL '24 hours';
 
 select 
 	count(*) filter (where start_station_name = '') as empty_start_name,
@@ -44,12 +56,13 @@ from
 group by member_casual
 order by member_casual;
 
-CASE
-        WHEN EXTRACT(ISODOW FROM started_at) IN (6, 7)
-            THEN 'Weekend'
-        ELSE 'Weekday'
-    END AS day_type,
-    count(DISTINCT started_at::date) AS distinct_days
-    FROM rides_2025_clean
-GROUP BY day_type
-ORDER BY day_type;
+SELECT
+	CASE
+	        WHEN EXTRACT(ISODOW FROM started_at) IN (6, 7)
+	            THEN 'Weekend'
+	        ELSE 'Weekday'
+	    END AS day_type,
+	    count(DISTINCT started_at::date) AS distinct_days
+	    FROM rides_2025_clean
+	GROUP BY day_type
+	ORDER BY day_type;
